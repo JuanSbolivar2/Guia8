@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<!--
+  ¿QUÉ ES EL DOCTYPE?
+  Le dice al navegador que esto es HTML5 (la versión moderna).
+  Siempre va en la primera línea.
+-->
+<html lang="es">
+<!--
+  lang="es" le indica a los buscadores y lectores de pantalla
+  que el contenido está en español.
+-->
+
+<head>
+  <!-- META CHARSET: permite tildes, ñ y caracteres especiales -->
+  <meta charset="UTF-8">
+
+  <!-- VIEWPORT: hace que el sitio se vea bien en celulares -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- TÍTULO que aparece en la pestaña del navegador -->
+  <title>SIGNOVA — Aprende Lenguaje de Señas</title>
+
+  <!-- Enlazamos el archivo CSS compartido -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!--
+    ESTILOS EXCLUSIVOS de esta página (index).
+    Los ponemos aquí y no en styles.css porque solo aplican al inicio.
+  -->
+  <style>
+    /* ---- FRANJA DE COLOR bajo el navbar ---- */
+    .navbar-line {
+      height: 3px;
+      background: linear-gradient(90deg, var(--magenta), #a855f7, var(--cyan));
+    }
+
+    /* ---- CHIP flotante encima del título ---- */
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.85);
+      border: 1.5px solid rgba(0,194,224,0.3);
+      border-radius: 50px;
+      padding: 7px 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--morado);
+      margin-bottom: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      animation: flotar 3s ease-in-out infinite;
+    }
+    /* Animación de flotación suave */
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-5px); }
+    }
+
+    /* Punto verde "en vivo" dentro del chip */
+    .chip-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.2);
+      animation: pulso 1.5s ease-in-out infinite;
+    }
+    @keyframes pulso {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
+      50%       { box-shadow: 0 0 0 6px rgba(16,185,129,0.1); }
+    }
+
+    /* ---- SEÑAS decorativas flotando al fondo del hero ---- */
+    .hero-bg-text {
+      position: absolute;
+      font-size: clamp(6rem, 15vw, 12rem);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      opacity: 0.035;
+      user-select: none;
+      pointer-events: none;
+      letter-spacing: -4px;
+      color: var(--morado);
+      z-index: 0;
+    }
+    .hero-bg-text.top    { top: 10%; left: -2%; }
+    .hero-bg-text.bottom { bottom: 8%; right: -1%; }
+
+    /* ---- ESTADÍSTICAS debajo del botón ---- */
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 52px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      /* Gradiente en el número */
+      background: linear-gradient(135deg, var(--magenta), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--gris-suave);
+      margin-top: 3px;
+    }
+
+    /* Separador entre estadísticas */
+    .stat-sep {
+      width: 1px;
+      height: 40px;
+      background: var(--azul-medio);
+      align-self: center;
+    }
+
+    /* ---- ONDA SVG separadora entre secciones ---- */
+    .wave-sep {
+      display: block;
+      width: 100%;
+      line-height: 0;
+      margin-top: -2px;
+    }
+
+    /* ---- SECCIÓN "¿POR QUÉ APRENDER?" con fondo blanco ---- */
+    .section-blanca {
+      background: white;
+      padding: 80px 5%;
+    }
+    .section-blanca .section { max-width: 1100px; margin: 0 auto; padding: 0; }
+
+    /* ---- TIMELINE histórica ---- */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    /* Línea vertical del timeline */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--magenta), var(--cyan));
+    }
+    .timeline-item {
+      position: relative;
+    }
+    /* Círculo del punto en la línea */
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -27px; top: 5px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: white;
+      border: 2.5px solid var(--morado);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+    }
+    .timeline-year {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--morado);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .timeline-text {
+      font-size: 0.93rem;
+      color: var(--gris-texto);
+      line-height: 1.65;
+    }
+
+    /* ---- LLAMADO A ACCIÓN final de la página ---- */
+    .cta-final {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d1b5e 50%, #0a2040 100%);
+      padding: 80px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-final::before {
+      content: '🤟';
+      position: absolute;
+      font-size: 18rem;
+      opacity: 0.04;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .cta-final h2 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: white;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .cta-final p {
+      color: rgba(255,255,255,0.65);
+      font-size: 1rem;
+      max-width: 440px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+      position: relative;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===================================================
+    La barra de navegación es un <nav> con:
+    - El logo (enlace a inicio)
+    - Una lista <ul> con los enlaces
+  ================================================================== -->
+  <nav class="navbar">
+    <!-- Logo: cada letra en su span para aplicar colores distintos -->
+    <a href="index.html" class="logo">
+      <span class="logo-s">S</span><span class="logo-ig">IG</span><span class="logo-no">NO</span><span class="logo-va">VA</span>
+    </a>
+
+    <!-- Menú de navegación -->
+    <ul class="nav-links">
+      <li>
+        <a href="index.html" class="active">
+          <!-- SVG inline: íconos sin necesidad de librerías externas -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Inicio</span>
+        </a>
+      </li>
+      <li>
+        <a href="traductor.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h7"/><path d="M15 15l6 6m-6 0l6-6"/>
+          </svg>
+          <span>Traductor</span>
+        </a>
+      </li>
+      <li>
+        <a href="categorias.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+          </svg>
+          <span>Categorías</span>
+        </a>
+      </li>
+     <li class="dropdown">
+  <a href="#" title="Más opciones">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+    <span>Más</span>
+  </a>
+
+  <ul class="dropdown-menu">
+    <li><a href="juego.html">🎮 Juego</a></li>
+    <li><a href="quiz.html">🧠 Quiz</a></li>
+    <li><a href="progreso.html">📊 Progreso</a></li>
+  </ul>
+</li>
+    </ul>
+  </nav>
+
+  <!-- Franja de color decorativa debajo del navbar -->
+  <div class="navbar-line"></div>
+
+
+  <!-- ===== HERO (sección principal) =================================
+    Es la primera sección grande que ves al entrar.
+    Lleva el título, subtítulo y botón de llamado a la acción.
+  ================================================================== -->
+  <section class="hero">
+
+    <!-- Textos decorativos de fondo (se ven difuminados) -->
+    <div class="hero-bg-text top">LSC</div>
+    <div class="hero-bg-text bottom">🤟</div>
+
+    <!-- Chip flotante "plataforma activa" -->
+    <div class="hero-chip">
+      <div class="chip-dot"></div>
+      Plataforma de LSC activa y gratuita
+    </div>
+
+    <!-- Título principal con gradiente CSS en el texto -->
+    <h1 class="hero-title">
+      Lleva tus habilidades<br>a otro nivel
+    </h1>
+
+    <!-- Subtítulo descriptivo -->
+    <p class="hero-subtitle">
+      Descubre una nueva forma de comunicarte. Plataforma interactiva,
+      inclusiva y divertida para dominar la <strong>Lengua de Señas Colombiana</strong>.
+    </p>
+
+    <!--
+      BOTÓN PRINCIPAL — un <a> que actúa como botón
+      href="categorias.html" → al hacer clic, va a la página de categorías
+    -->
+    <a href="categorias.html" class="btn-primary">
+      <!-- SVG del ícono play -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="5 3 19 12 5 21 5 3"/>
+      </svg>
+      Comenzar ahora
+    </a>
+
+    <!-- Estadísticas numéricas debajo del botón -->
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">+500K</div>
+        <div class="stat-label">Personas sordas en Colombia</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Categorías de aprendizaje</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Gratuito y accesible</div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ===== SECCIÓN BLANCA — ¿Por qué aprender LSC? ================= -->
+  <div class="section-blanca">
+    <div class="section">
+
+      <!-- Tarjetas de datos rápidos -->
+      <div class="info-grid">
+        <div class="info-card fade-up">
+          <div class="info-card-icon">👂</div>
+          <div class="info-card-num">500.000+</div>
+          <div class="info-card-label">personas con discapacidad auditiva en Colombia</div>
+        </div>
+        <div class="info-card fade-up">
+          <div class="info-card-icon">🌍</div>
+          <div class="info-card-num">300+</div>
+          <div class="info-card-label">lenguas de señas en el mundo</div>
+        </div>
+        <div class="info-card fade-up">
+          <div class="info-card-icon">📜</div>
+          <div class="info-card-num">1975</div>
+          <div class="info-card-label">año en que Colombia reconoció la LSC oficialmente</div>
+        </div>
+        <div class="info-card fade-up">
+          <div class="info-card-icon">🤝</div>
+          <div class="info-card-num">+40</div>
+          <div class="info-card-label">países con leyes de inclusión para usuarios de señas</div>
+        </div>
+      </div>
+
+      <!-- Bloques de texto explicativos -->
+      <div class="texto-bloque fade-up">
+        <h3>🌱 ¿Qué es la Lengua de Señas Colombiana (LSC)?</h3>
+        <p>
+          La Lengua de Señas Colombiana es el idioma natural y oficial de la comunidad sorda en Colombia.
+          No es una versión gestual del español: tiene su propia gramática, sintaxis y estructura lingüística,
+          completamente independiente del idioma hablado.
+        </p>
+        <p>
+          La LSC se expresa a través de movimientos de las manos, postura corporal, expresiones faciales
+          y uso del espacio frente al cuerpo. Es un sistema completo que permite comunicar emociones,
+          abstracciones, matices y conversaciones complejas con total precisión.
+        </p>
+      </div>
+
+      <div class="texto-bloque fade-up">
+        <h3>💡 ¿Por qué es importante aprender LSC hoy?</h3>
+        <p>
+          Aprender lenguaje de señas va más allá de comunicarse con personas sordas: fortalece la
+          inteligencia visual-espacial, mejora la memoria y desarrolla la empatía. En el mundo laboral,
+          profesionales que dominan LSC tienen ventaja competitiva en sectores como salud, educación,
+          servicio al cliente y tecnología.
+        </p>
+        <p>
+          La Ley 324 de 1996 en Colombia reconoció la lengua de señas como idioma propio de la
+          comunidad sorda, y la Ley 982 de 2005 garantizó el derecho a la educación bilingüe.
+          Conocer LSC es un acto de inclusión activa que rompe barreras comunicativas en la vida diaria.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===== SECCIÓN — Historia de la Lengua de Señas ================ -->
+  <section class="section fade-up">
+
+    <h2 class="section-title">Historia del Lenguaje de Señas</h2>
+    <p class="section-subtitle">Un recorrido desde sus orígenes hasta convertirse en idioma oficial</p>
+
+    <!--
+      TIMELINE: lista vertical con línea y puntos.
+      Cada .timeline-item es un hito histórico.
+    -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">Siglo XVI — Origen europeo</div>
+          <div class="timeline-text">
+            El monje español Pedro Ponce de León desarrolló los primeros métodos para enseñar a personas
+            sordas usando señas manuales. Este fue el primer registro formal de educación para sordos en el mundo.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1755 — Francia</div>
+          <div class="timeline-text">
+            El Abbé Charles-Michel de l'Épée fundó en París la primera escuela pública para sordos del mundo.
+            Su trabajo con la "Lengua de Señas Francesa" influyó directamente en el desarrollo de la
+            Lengua de Señas Americana (ASL) y latinoamericana.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1817 — Estados Unidos</div>
+          <div class="timeline-text">
+            Thomas Hopkins Gallaudet fundó la primera escuela permanente para sordos en EE.UU., base de
+            lo que sería la ASL. En 1864 se creó la Universidad Gallaudet, única universidad de artes
+            liberales para sordos en el mundo.
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">Siglo XX — Latinoamérica</div>
+          <div class="timeline-text">
+            Las comunidades sordas latinoamericanas desarrollaron sus propias lenguas de señas con
+            características únicas. En Colombia, la comunidad sorda comenzó a organizarse y a sistematizar
+            la LSC con apoyo de entidades educativas y el INSOR (Instituto Nacional para Sordos).
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1996 — Colombia</div>
+          <div class="timeline-text">
+            La Ley 324 reconoció oficialmente la Lengua de Señas Colombiana como el idioma propio
+            de la comunidad sorda del país, marcando un hito en los derechos lingüísticos y culturales
+            de esta población.
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Hoy — Era digital</div>
+          <div class="timeline-text">
+            Plataformas digitales, intérpretes virtuales e inteligencia artificial están revolucionando
+            el acceso a la LSC. SIGNOVA hace parte de este movimiento de democratización del aprendizaje
+            del lenguaje de señas para todos los colombianos.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===== SECCIÓN — Importancia actual ============================ -->
+  <div class="section-blanca">
+    <div class="section">
+
+      <h2 class="section-title">LSC en el mundo actual</h2>
+      <p class="section-subtitle">Por qué la inclusión lingüística es una responsabilidad colectiva</p>
+
+      <div class="texto-bloque fade-up">
+        <h3>🏛️ Marco legal y derechos</h3>
+        <p>
+          La Convención sobre los Derechos de las Personas con Discapacidad de la ONU (2006), ratificada
+          por Colombia, establece que los estados deben facilitar el aprendizaje de la lengua de señas y
+          promover la identidad lingüística de la comunidad sorda. Esto convierte el aprendizaje de LSC
+          en un tema de derechos humanos, no solo de voluntad personal.
+        </p>
+      </div>
+
+      <div class="texto-bloque fade-up">
+        <h3>💼 LSC en el mercado laboral</h3>
+        <p>
+          Hospitales, juzgados, entidades gubernamentales, aeropuertos y empresas privadas necesitan
+          urgentemente empleados con conocimientos de LSC. Según el INSOR, Colombia tiene un déficit
+          crítico de intérpretes certificados: hay menos de 500 intérpretes para más de 500.000 personas sordas.
+        </p>
+        <p>
+          Dominar LSC puede ser el diferenciador que te destaque en procesos de selección, especialmente
+          en sectores como educación inclusiva, salud, trabajo social y servicio al cliente.
+        </p>
+      </div>
+
+      <div class="texto-bloque fade-up">
+        <h3>🤖 Tecnología e inclusión</h3>
+        <p>
+          La inteligencia artificial está abriendo nuevas posibilidades: sistemas de reconocimiento de
+          señas en tiempo real, avatares intérpretes automáticos y aplicaciones de traducción bidireccional.
+          Colombia tiene proyectos de investigación en universidades como los Andes, Nacional y UNAL
+          orientados a crear traductores automáticos de LSC.
+        </p>
+        <p>
+          Plataformas como SIGNOVA son parte de este ecosistema tecnológico inclusivo, que busca
+          cerrar la brecha comunicativa entre oyentes y personas sordas usando herramientas digitales accesibles.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===== LLAMADO A ACCIÓN FINAL ================================== -->
+  <section class="cta-final">
+    <h2>¿Listo para empezar?</h2>
+    <p>Explora las categorías, aprende señas reales y sé parte del cambio hacia una sociedad más inclusiva.</p>
+    <a href="categorias.html" class="btn-primary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="5 3 19 12 5 21 5 3"/>
+      </svg>
+      Ver categorías
+    </a>
+  </section>
+
+
+  <!-- ===== FOOTER ================================================== -->
+  <footer>
+    <strong>SIGNOVA</strong> — Plataforma de aprendizaje de Lengua de Señas Colombiana &nbsp;·&nbsp;
+    Proyecto Formativo SENA · Análisis y Desarrollo de Software
+  </footer>
+
+
+  <!--
+    JAVASCRIPT AL FINAL DEL BODY
+    ¿Por qué al final? Para que el HTML cargue primero y luego JS lo procese.
+    
+    Este script activa las animaciones .fade-up cuando el elemento
+    entra en la pantalla (IntersectionObserver).
+  -->
+  <script>
+    // IntersectionObserver: detecta cuando un elemento es visible en pantalla
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Cuando el elemento es visible, agregamos la clase 'visible'
+          // El CSS de .fade-up.visible hace la animación
+          entry.target.classList.add('visible');
+        }   
+      });
+    }, { threshold: 0.15 }); // 0.15 = cuando el 15% del elemento es visible
+
+    // Seleccionamos todos los elementos con clase .fade-up y los observamos
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+  
+</body>
+</html>

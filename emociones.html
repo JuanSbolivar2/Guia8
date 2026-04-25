@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emociones — SIGNOVA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-s">S</span><span class="logo-ig">IG</span><span class="logo-no">NO</span><span class="logo-va">VA</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></a></li>
+      <li><a href="traductor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/><path d="M15 15l6 6m-6 0l6-6"/></svg><span>Traductor</span></a></li>
+      <li><a href="categorias.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Categorías</span></a></li>
+      <li><a href="#" title="Próximamente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>Más</span></a></li>
+    </ul>
+  </nav>
+
+  <div style="height:3px;background:linear-gradient(90deg,var(--magenta),#a855f7,var(--cyan))"></div>
+
+  <div class="cat-header">
+    <a href="categorias.html" class="btn-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      Volver a categorías
+    </a>
+    <div class="cat-badge">Categoría · Emociones</div>
+    <h1>😊 Emociones</h1>
+    <p>Señas para expresar lo que sientes. La emoción es el corazón de toda comunicación.</p>
+  </div>
+
+  <div style="padding: 0 5% 80px; max-width: 1100px; margin: 0 auto;">
+
+    <div class="grid-videos">
+
+      <!-- AMOR -->
+      <div class="video-card fade-up">
+        <div class="video-wrapper">
+          <video controls preload="metadata">
+            <source src="videos/amor.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-label">Amor</div>
+      </div>
+
+      <!-- FELIZ -->
+      <div class="video-card fade-up">
+        <div class="video-wrapper">
+          <video controls preload="metadata">
+            <source src="videos/feliz.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-label">Feliz</div>
+      </div>
+
+      <!-- CONTENTO -->
+      <div class="video-card fade-up">
+        <div class="video-wrapper">
+          <video controls preload="metadata">
+            <source src="videos/contento.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-label">Contento</div>
+      </div>
+
+      <!-- CONFUNDIDO -->
+      <div class="video-card fade-up">
+        <div class="video-wrapper">
+          <video controls preload="metadata">
+            <source src="videos/confundido.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-label">Confundido</div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <strong>SIGNOVA</strong> — Plataforma de aprendizaje de Lengua de Señas Colombiana &nbsp;·&nbsp; Proyecto Formativo SENA
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((e) => e.forEach(x => {
+      if(x.isIntersecting) x.target.classList.add('visible');
+    }), {threshold:0.1});
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

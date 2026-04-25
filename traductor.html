@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traductor — SIGNOVA</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Estilos exclusivos de la página del traductor */
+
+    .traductor-hero {
+      min-height: calc(100vh - 71px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 5%;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Fondo decorativo del traductor */
+    .traductor-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 30%, rgba(0,194,224,0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 70%, rgba(224,64,251,0.1) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .traductor-hero > * { position: relative; }
+
+    .traductor-hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+
+    /* Cada palabra del título con su propio color (como en el PDF) */
+    .t-word-1 { color: var(--morado); }
+    .t-word-2 { color: var(--cyan); }
+    .t-word-3 { color: var(--magenta); }
+    .t-word-4 { color: #a855f7; }
+    .t-word-5 { color: var(--cyan); }
+
+    /* Barra de búsqueda grande */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: white;
+      border: 2px solid rgba(0,194,224,0.3);
+      border-radius: 60px;
+      padding: 16px 28px;
+      width: 100%;
+      max-width: 680px;
+      margin: 32px auto 0;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transition: border-color var(--transicion), box-shadow var(--transicion);
+    }
+    .search-bar:focus-within {
+      border-color: var(--cyan);
+      box-shadow: 0 8px 32px rgba(0,194,224,0.15);
+    }
+
+    .search-bar svg {
+      width: 22px; height: 22px;
+      color: var(--gris-suave);
+      flex-shrink: 0;
+    }
+
+    
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      color: var(--gris-texto);
+      background: transparent;
+    }
+    .search-bar input::placeholder { color: #adb5bd; }
+
+    
+    .coming-soon-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(124,58,237,0.08);
+      border: 1.5px solid rgba(124,58,237,0.2);
+      color: var(--morado);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Iconos de funciones futuras */
+    .features-preview {
+      display: flex;
+      gap: 20px;
+      margin-top: 52px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .feature-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.8);
+      border: 1.5px solid var(--azul-medio);
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gris-texto);
+      backdrop-filter: blur(8px);
+    }
+
+    /*
+      CÓMO AGREGAR LA FUNCIONALIDAD DEL TRADUCTOR EN EL FUTURO:
+      
+      Cuando quieras implementar el traductor, busca el comentario
+      "AQUÍ VA LA LÓGICA DEL TRADUCTOR" en el <script> de abajo
+      y agrega tu código JavaScript ahí.
+      
+      La función buscarSena(termino) ya está preparada para recibir
+      el texto que el usuario escriba en el input y hacer la búsqueda.
+    */
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo"><span class="logo-s">S</span><span class="logo-ig">IG</span><span class="logo-no">NO</span><span class="logo-va">VA</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></a></li>
+      <li><a href="traductor.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/><path d="M15 15l6 6m-6 0l6-6"/></svg><span>Traductor</span></a></li>
+      <li><a href="categorias.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Categorías</span></a></li>
+      <li class="dropdown">
+  <a href="#" title="Más opciones">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+    <span>Más</span>
+  </a>
+
+  <ul class="dropdown-menu">
+    <li><a href="juego.html">🎮 Juego</a></li>
+    <li><a href="quiz.html">🧠 Quiz</a></li>
+    <li><a href="progreso.html">📊 Progreso</a></li>
+  </ul>
+</li>
+    </ul>
+  </nav>
+  <div style="height:3px;background:linear-gradient(90deg,var(--magenta),#a855f7,var(--cyan))"></div>
+
+  <section class="traductor-hero">
+
+    <div class="coming-soon-chip">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </svg>
+      Próximamente disponible
+    </div>
+
+    <h1>
+      <span class="t-word-1">Traductor</span> <span class="t-word-2">de</span><br>
+      <span class="t-word-3">lenguaje</span> <span class="t-word-4">de</span> <span class="t-word-5">señas</span>
+    </h1>
+
+    <p style="color:var(--gris-suave);font-size:1rem;max-width:440px;line-height:1.7;margin-top:12px">
+      Escribe una palabra y encuentra su seña en LSC. Esta función estará disponible muy pronto.
+    </p>
+
+    <!--
+      BARRA DE BÚSQUEDA
+      - "id="searchInput"" → la identificamos para accederla desde JavaScript
+      - "disabled" → deshabilitada hasta que implementes la función
+        (quita "disabled" cuando implementes el traductor)
+    -->
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+      type="text"
+      id="searchInput"
+      placeholder="Busca una seña... (ej: hola, familia, amor)"
+>
+    </div>
+
+    <!-- Funciones que tendrá el traductor en el futuro -->
+    <div class="features-preview">
+      <div class="feature-pill">📹 Video de la seña</div>
+      <div class="feature-pill">🔤 Texto a seña</div>
+      <div class="feature-pill">🤟 Seña a texto</div>
+    </div>
+    <div id="resultado"></div>
+
+  </section>
+
+  <footer>
+    <strong>SIGNOVA</strong> — Plataforma de aprendizaje de Lengua de Señas Colombiana &nbsp;·&nbsp;
+    Proyecto Formativo SENA
+  </footer>
+
+  <script>
+const senas = {
+  "hola": { video: "videos/hola.mp4", descripcion: "Saludo básico" },
+  "buenos dias": { video: "videos/buenos_dias.mp4", descripcion: "Saludo de la mañana" },
+  "buenas tardes": { video: "videos/buenas_tardes.mp4", descripcion: "Saludo de la tarde" },
+  "buenas noches": { video: "videos/buenas_noches.mp4", descripcion: "Saludo nocturno" },
+
+  "familia": { video: "videos/familia.mp4", descripcion: "Grupo familiar" },
+  "mama": { video: "videos/mama.mp4", descripcion: "Madre" },
+  "papa": { video: "videos/papa.mp4", descripcion: "Padre" },
+  "niño": { video: "videos/niño.mp4", descripcion: "Niño" },
+
+  "profesor": { video: "videos/profesor.mp4", descripcion: "Docente" },
+  "juez": { video: "videos/juez.mp4", descripcion: "Profesión: juez" },
+  "pintor": { video: "videos/pintor.mp4", descripcion: "Profesión: pintor" },
+  "agente transito": { video: "videos/agente_transito.mp4", descripcion: "Agente de tránsito" }
+};
+
+  const input = document.getElementById("searchInput");
+  const resultado = document.getElementById("resultado");
+
+  input.addEventListener("input", () => {
+    const termino = input.value.toLowerCase().trim();
+    buscarSena(termino);
+  });
+
+  function buscarSena(termino) {
+    resultado.innerHTML = "";
+
+    if (termino === "") return;
+
+    const sena = senas[termino];
+
+    if (sena) {
+      resultado.innerHTML = `
+        <div style="margin-top:20px;background:white;padding:20px;border-radius:15px;">
+          <video controls style="width:100%;border-radius:10px;">
+            <source src="${sena.video}" type="video/mp4">
+          </video>
+          <h3>${termino}</h3>
+          <p>${sena.descripcion}</p>
+        </div>
+      `;
+    } else {
+      resultado.innerHTML = `
+        <p style="margin-top:20px;">No se encontró la seña 😕</p>
+      `;
+    }
+  }
+</script>
+
+</body>
+</html>

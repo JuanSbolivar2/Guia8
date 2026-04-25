@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Juego - SIGNOVA</title>
+<link rel="stylesheet" href="styles.css">
+
+<style>
+/* CONTENEDOR */
+.game-container {
+  max-width: 800px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+/* GRID DEL JUEGO */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+
+/* CARTAS */
+.card {
+  background: var(--morado);
+  color: white;
+  height: 100px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.card.flip {
+  background: white;
+  color: black;
+  border: 2px solid var(--morado);
+}
+
+.card.matched {
+  background: #22c55e;
+  color: white;
+  cursor: default;
+}
+</style>
+</head>
+
+<body>
+<nav class="navbar">
+    <a href="index.html" class="logo"><span class="logo-s">S</span><span class="logo-ig">IG</span><span class="logo-no">NO</span><span class="logo-va">VA</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></a></li>
+      <li><a href="traductor.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/><path d="M15 15l6 6m-6 0l6-6"/></svg><span>Traductor</span></a></li>
+      <li><a href="categorias.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Categorías</span></a></li>
+      <li class="dropdown">
+  <a href="#" title="Más opciones">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+    <span>Más</span>
+  </a>
+
+  <ul class="dropdown-menu">
+    <li><a href="juego.html">🎮 Juego</a></li>
+    <li><a href="quiz.html">🧠 Quiz</a></li>
+    <li><a href="progreso.html">📊 Progreso</a></li>
+  </ul>
+</li>
+    </ul>
+  </nav>
+
+<div class="game-container">
+  <h1>🎮 Juego: Busca Parejas</h1>
+  <p>Encuentra la palabra con su seña correspondiente</p>
+
+  <div class="game-grid" id="game"></div>
+</div>
+
+<script>
+// DATOS (palabra + "seña")
+const data = [
+  { id: 1, text: "Hola" },
+  { id: 1, text: "<video src='videos/hola.mp4' width='150' autoplay loop muted></video>" },
+
+  { id: 2, text: "Profesor" },
+  { id: 2, text: "<video src='videos/profesor.mp4' width='150' autoplay loop muted></video>" },
+
+  { id: 3, text: "Juez" },
+  { id: 3, text: "<video src='videos/juez.mp4' width='150' autoplay loop muted></video>" },
+
+  { id: 4, text: "Pintor" },
+  { id: 4, text: "<video src='videos/pintor.mp4' width='150' autoplay loop muted></video>" },
+
+  { id: 5, text: "Papá" },
+  { id: 5, text: "<video src='videos/papa.mp4' width='150' autoplay loop muted></video>" },
+
+  { id: 6, text: "Niño" },
+  { id: 6, text: "<video src='videos/niño.mp4' width='150' autoplay loop muted></video>" },
+
+  { id: 7, text: "Mamá" },
+  { id: 7, text: "<video src='videos/mama.mp4' width='150' autoplay loop muted></video>" },
+
+  { id: 8, text: "Familia" },
+  { id: 8, text: "<video src='videos/familia.mp4' width='150' autoplay loop muted></video>" },
+
+  { id: 9, text: "Buenos dias" },
+  { id: 9, text: "<video src='videos/buenos_dias.mp4' width='150' autoplay loop muted></video>" },
+
+  { id: 10, text: "Buenas tardes" },
+  { id: 10, text: "<video src='videos/buenas_tardes.mp4' width='150' autoplay loop muted></video>" },
+
+  { id: 11, text: "Buenas noches" },
+  { id: 11, text: "<video src='videos/buenas_noches.mp4' width='150' autoplay loop muted></video>" },
+
+  { id: 12, text: "Agente de transito" },
+  { id: 12, text: "<video src='videos/agente_transito.mp4' width='150' autoplay loop muted></video>" }
+
+];
+
+// MEZCLAR CARTAS
+let matches = 0;
+const totalPairs = data.length / 2;
+let cards = data.sort(() => Math.random() - 0.5);
+
+const game = document.getElementById("game");
+
+let firstCard = null;
+let secondCard = null;
+let lock = false;
+
+// CREAR CARTAS
+cards.forEach(item => {
+  const div = document.createElement("div");
+  div.classList.add("card");
+  div.dataset.id = item.id;
+  div.dataset.text = item.text;
+  div.innerText = "?";
+
+  div.addEventListener("click", () => flipCard(div));
+
+  game.appendChild(div);
+});
+
+// FUNCION VOLTEAR
+function flipCard(card) {
+  if (lock) return;
+  if (card.classList.contains("flip")) return;
+
+  card.classList.add("flip");
+  card.innerHTML = card.dataset.text;
+
+  if (!firstCard) {
+    firstCard = card;
+  } else {
+    secondCard = card;
+    lock = true;
+
+    checkMatch();
+  }
+}
+
+// VALIDAR PAREJA
+function checkMatch() {
+  if (firstCard.dataset.id === secondCard.dataset.id) {
+  firstCard.classList.add("matched");
+  secondCard.classList.add("matched");
+
+  matches++;
+
+  if (matches === totalPairs) {
+    setTimeout(() => {
+      alert("🎉 ¡Muy bien! Completaste el juego");
+    }, 300);
+  }
+
+  reset();
+
+  } else {
+    setTimeout(() => {
+      firstCard.classList.remove("flip");
+      secondCard.classList.remove("flip");
+
+      firstCard.innerText = "?";
+      secondCard.innerText = "?";
+
+      reset();
+    }, 1000);
+  }
+}
+
+// RESET
+function reset() {
+  firstCard = null;
+  secondCard = null;
+  lock = false;
+}
+</script>
+
+</body>
+</html>

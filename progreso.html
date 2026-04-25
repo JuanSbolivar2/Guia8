@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Progreso - SIGNOVA</title>
+<link rel="stylesheet" href="styles.css">
+
+<style>
+.container {
+  max-width: 600px;
+  margin: 50px auto;
+  text-align: center;
+}
+
+.card {
+  background: white;
+  border: 2px solid var(--morado);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 15px 0;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+    <nav class="navbar">
+    <a href="index.html" class="logo"><span class="logo-s">S</span><span class="logo-ig">IG</span><span class="logo-no">NO</span><span class="logo-va">VA</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></a></li>
+      <li><a href="traductor.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/><path d="M15 15l6 6m-6 0l6-6"/></svg><span>Traductor</span></a></li>
+      <li><a href="categorias.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Categorías</span></a></li>
+      <li class="dropdown">
+  <a href="#" title="Más opciones">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+    <span>Más</span>
+  </a>
+
+  <ul class="dropdown-menu">
+    <li><a href="juego.html">🎮 Juego</a></li>
+    <li><a href="quiz.html">🧠 Quiz</a></li>
+    <li><a href="progreso.html">📊 Progreso</a></li>
+  </ul>
+</li>
+    </ul>
+  </nav>
+
+
+<!-- PEGA AQUÍ TU NAVBAR -->
+
+<div class="container">
+  <h1>📊 Tu Progreso</h1>
+
+  <div class="card">
+    <h2>🧠 Quiz</h2>
+    <p id="score"></p>
+    <p id="best"></p>
+    <p id="played"></p>
+  </div>
+
+  <div class="card">
+    <h2>🎮 Juego</h2>
+    <p id="games"></p>
+  </div>
+
+  <button onclick="resetProgress()">Reiniciar Progreso</button>
+</div>
+
+<script>
+function loadProgress() {
+  document.getElementById("score").innerText =
+    "Último puntaje: " + (localStorage.getItem("quiz_score") || 0);
+
+  document.getElementById("best").innerText =
+    "Mejor puntaje: " + (localStorage.getItem("quiz_best") || 0);
+
+  document.getElementById("played").innerText =
+    "Veces jugado: " + (localStorage.getItem("quiz_played") || 0);
+
+  document.getElementById("games").innerText =
+    "Partidas jugadas: " + (localStorage.getItem("games_played") || 0);
+}
+
+function resetProgress() {
+  localStorage.clear();
+  loadProgress();
+}
+
+loadProgress();
+</script>
+
+</body>
+</html>

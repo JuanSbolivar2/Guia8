@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorías — SIGNOVA</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Estilos exclusivos de esta página */
+
+    /* Encabezado de la página con gradiente */
+    .page-header {
+      padding: 64px 5% 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Fondo decorativo */
+    .page-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 50%, rgba(224,64,251,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 90% 50%, rgba(0,194,224,0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .page-header > * { position: relative; }
+
+    .page-header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      letter-spacing: -1.5px;
+      background: linear-gradient(135deg, var(--magenta) 0%, #a855f7 50%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 14px;
+    }
+    .page-header p {
+      color: var(--gris-suave);
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ---- GRID de las 4 categorías ----
+       Dos columnas en escritorio, una en móvil */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 5% 80px;
+    }
+
+    /* La tarjeta de categoría tiene imagen arriba y texto abajo */
+    .cat-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform var(--transicion), box-shadow var(--transicion);
+      position: relative;
+    }
+    .cat-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+    }
+
+    /* Imagen de la tarjeta con overlay de gradiente */
+    .cat-img-wrap {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .cat-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .cat-card:hover .cat-img-wrap img {
+      transform: scale(1.05); /* zoom suave al hacer hover */
+    }
+
+    /* Overlay oscuro sobre la imagen para legibilidad */
+    .cat-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.25) 0%, transparent 60%);
+    }
+
+    /* Emoji grande en la esquina de la imagen */
+    .cat-emoji {
+      position: absolute;
+      top: 14px; right: 14px;
+      font-size: 2rem;
+      z-index: 1;
+      background: rgba(255,255,255,0.9);
+      border-radius: 12px;
+      padding: 6px 10px;
+      backdrop-filter: blur(8px);
+      line-height: 1;
+    }
+
+    /* Cuerpo de texto de la tarjeta */
+    .cat-card-body {
+      padding: 22px 24px 26px;
+    }
+    .cat-card-body h2 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--negro);
+      margin-bottom: 6px;
+    }
+    .cat-card-body p {
+      font-size: 0.9rem;
+      color: var(--gris-suave);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    /* Enlace "Ver señas →" dentro de la tarjeta */
+    .cat-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--morado);
+      transition: gap var(--transicion);
+    }
+    .cat-card:hover .cat-link { gap: 10px; }
+
+    /* Responsive: una columna en pantallas pequeñas */
+    @media (max-width: 600px) {
+      .grid-2x2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR (igual en todas las páginas) -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-s">S</span><span class="logo-ig">IG</span><span class="logo-no">NO</span><span class="logo-va">VA</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg><span>Inicio</span></a></li>
+      <li><a href="traductor.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h7"/><path d="M15 15l6 6m-6 0l6-6"/>
+        </svg><span>Traductor</span></a></li>
+      <li><a href="categorias.html" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg><span>Categorías</span></a></li>
+      <li class="dropdown">
+  <a href="#" title="Más opciones">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+    <span>Más</span>
+  </a>
+
+  <ul class="dropdown-menu">
+    <li><a href="juego.html">🎮 Juego</a></li>
+    <li><a href="quiz.html">🧠 Quiz</a></li>
+    <li><a href="progreso.html">📊 Progreso</a></li>
+  </ul>
+</li>
+    </ul>
+  </nav>
+  <div class="navbar-line" style="height:3px;background:linear-gradient(90deg,var(--magenta),#a855f7,var(--cyan))"></div>
+
+  <!-- ENCABEZADO DE PÁGINA -->
+  <div class="page-header">
+    <!-- Botón para volver al inicio -->
+    <a href="index.html" class="btn-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      Volver al inicio
+    </a>
+    <h1>Categorías</h1>
+    <p>Elige una categoría para comenzar a aprender señas. Cada una contiene videos con demostraciones reales.</p>
+  </div>
+
+
+  -->
+  <div class="grid-2x2">
+
+    <!-- TARJETA 1: Saludos -->
+    <a href="saludos.html" class="cat-card fade-up">
+      <div class="cat-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80"
+          alt="Persona saludando con la mano"
+          loading="lazy"
+        >
+      </div>
+      <div class="cat-card-body">
+        <h2>Saludos</h2>
+        <p>Expresiones básicas de cortesía: Hola, Buenos días, Buenas tardes, Buenas noches y más.</p>
+        <span class="cat-link">Ver señas <span>→</span></span>
+      </div>
+    </a>
+
+    <!-- TARJETA 2: Familia -->
+    <a href="familia.html" class="cat-card fade-up">
+      <div class="cat-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1581952976147-5a2d15560349?w=600&q=80"
+          alt="Familia feliz"
+          loading="lazy"
+        >
+      </div>
+      <div class="cat-card-body">
+        <h2>Familia</h2>
+        <p>Miembros de la familia: Mamá, Papá, Niño, Familia y los vínculos que nos unen.</p>
+        <span class="cat-link">Ver señas <span>→</span></span>
+      </div>
+    </a>
+
+    <!-- TARJETA 3: Profesiones -->
+    <a href="profesiones.html" class="cat-card fade-up">
+      <div class="cat-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80"
+          alt="Doctor profesional"
+          loading="lazy"
+        >
+      </div>
+      <div class="cat-card-body">
+        <h2>Profesiones</h2>
+        <p>Señas relacionadas con oficios y trabajos: Profesor, Juez, Agente de tránsito, Pintor y más.</p>
+        <span class="cat-link">Ver señas <span>→</span></span>
+      </div>
+    </a>
+
+    <!-- TARJETA 4: Emociones -->
+    <a href="emociones.html" class="cat-card fade-up">
+      <div class="cat-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=600&q=80"
+          alt="Persona expresando emociones"
+          loading="lazy"
+        >
+      </div>
+      <div class="cat-card-body">
+        <h2>Emociones</h2>
+        <p>Señas para expresar sentimientos y estados de ánimo: Feliz, Contento, Amor, Confundido.</p>
+        <span class="cat-link">Ver señas <span>→</span></span>
+      </div>
+    </a>
+
+  </div>
+
+  <footer>
+    <strong>SIGNOVA</strong> — Plataforma de aprendizaje de Lengua de Señas Colombiana &nbsp;·&nbsp;
+    Proyecto Formativo SENA
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
